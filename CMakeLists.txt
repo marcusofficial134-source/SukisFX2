@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.22)
+project(SukisFX2 VERSION 2.0.0)
+set(CMAKE_CXX_STANDARD 17)
+include(FetchContent)
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4)
+FetchContent_MakeAvailable(JUCE)
+juce_add_plugin(SukisFX2 PRODUCT_NAME "SukisFX 2" COMPANY_NAME Suki PLUGIN_MANUFACTURER_CODE Suki
+  PLUGIN_CODE Sfx2 FORMATS VST3 AU)
+juce_generate_juce_header(SukisFX2)
+juce_add_binary_data(Assets SOURCES Source/goth.ttf)
+target_sources(SukisFX2 PRIVATE Source/Plugin.cpp)
+target_compile_definitions(SukisFX2 PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(SukisFX2 PRIVATE Assets juce::juce_audio_utils juce::juce_dsp)
